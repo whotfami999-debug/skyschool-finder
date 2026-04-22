@@ -1,0 +1,21 @@
+{
+  "overview": "A flight school discovery platform where aspiring pilots can search, filter, and compare flying schools worldwide. Browse by country, program type, cost, efficiency rating, and financing options to find the perfect flying school for your journey.",
+  "features": [
+    "Flight school directory with detailed profiles",
+    "Advanced filters: country, program type, cost range, currency, efficiency rating, financing",
+    "URL-persisted filter state for shareable searches",
+    "School detail pages with fleet, programs, pricing, and financing info",
+    "Admin panel for managing school listings",
+    "Mobile-responsive design with collapsible filter sidebar"
+  ],
+  "category": "productivity",
+  "tags": [
+    "aviation",
+    "flight-school",
+    "pilot-training",
+    "directory",
+    "marketplace",
+    "education"
+  ],
+  "last_updated": "2026-04-22T06:42:43.471Z"
+}

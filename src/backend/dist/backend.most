@@ -1,0 +1,67 @@
+// Version: 1.0.0
+type CertificationType__217461831 = CertificationType__768045169;
+type CertificationType__768045169 = {#Both; #EASA; #FAA};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FinancingOption__115541093 = {available : Bool; description : Text};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ProgramType__475626695 = ProgramType__720294070;
+type ProgramType__720294070 =
+  {
+    #ATPL;
+    #CPL;
+    #InstrumentRating;
+    #Integrated;
+    #Modular;
+    #MultiEngine;
+    #NightRating;
+    #PPL
+  };
+type Program__908496090 =
+  {costUsd : Nat; durationWeeks : Nat; programType : ProgramType__475626695};
+type SchoolId__741898262 = SchoolId__906431266;
+type SchoolId__906431266 = Nat;
+type SchoolInternal__647435364 =
+  {
+    var aircraftTypes : [Text];
+    var certification : CertificationType__217461831;
+    var contactEmail : Text;
+    var contactPhone : Text;
+    var country : Text;
+    var createdAt : Timestamp__953710837;
+    var efficiencyRating : Nat;
+    var financing : FinancingOption__115541093;
+    var fleetSize : Nat;
+    var foundedYear : Nat;
+    id : SchoolId__741898262;
+    var name : Text;
+    var programs : [Program__908496090];
+    var reviewHighlights : [Text];
+    var updatedAt : Timestamp__953710837
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__953710837 = Timestamp__301639476;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable nextSchoolId : {var value : Nat};
+  stable schools :
+    {
+      var root : Node__46230540<Nat, SchoolInternal__647435364>;
+      var size : Nat__490723111
+    }
+};

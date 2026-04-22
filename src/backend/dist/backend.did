@@ -1,0 +1,114 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UpdateSchoolInput = 
+ record {
+   aircraftTypes: opt vec text;
+   certification: opt CertificationType;
+   contactEmail: opt text;
+   contactPhone: opt text;
+   country: opt text;
+   efficiencyRating: opt nat;
+   financing: opt FinancingOption;
+   fleetSize: opt nat;
+   foundedYear: opt nat;
+   name: opt text;
+   programs: opt vec Program;
+   reviewHighlights: opt vec text;
+ };
+type Timestamp = int;
+type SearchFilter = 
+ record {
+   countries: opt vec text;
+   financingAvailable: opt bool;
+   maxCostUsd: opt nat;
+   minCostUsd: opt nat;
+   minEfficiencyRating: opt nat;
+   nameSearch: opt text;
+   programTypes: opt vec ProgramType;
+ };
+type SchoolId = nat;
+type School = 
+ record {
+   aircraftTypes: vec text;
+   certification: CertificationType;
+   contactEmail: text;
+   contactPhone: text;
+   country: text;
+   createdAt: Timestamp;
+   efficiencyRating: nat;
+   financing: FinancingOption;
+   fleetSize: nat;
+   foundedYear: nat;
+   id: SchoolId;
+   name: text;
+   programs: vec Program;
+   reviewHighlights: vec text;
+   updatedAt: Timestamp;
+ };
+type ProgramType = 
+ variant {
+   ATPL;
+   CPL;
+   InstrumentRating;
+   Integrated;
+   Modular;
+   MultiEngine;
+   NightRating;
+   PPL;
+ };
+type Program = 
+ record {
+   costUsd: nat;
+   durationWeeks: nat;
+   programType: ProgramType;
+ };
+type PaginatedResult = 
+ record {
+   page: nat;
+   pageSize: nat;
+   schools: vec School;
+   total: nat;
+ };
+type FinancingOption = 
+ record {
+   available: bool;
+   description: text;
+ };
+type CreateSchoolInput = 
+ record {
+   aircraftTypes: vec text;
+   certification: CertificationType;
+   contactEmail: text;
+   contactPhone: text;
+   country: text;
+   efficiencyRating: nat;
+   financing: FinancingOption;
+   fleetSize: nat;
+   foundedYear: nat;
+   name: text;
+   programs: vec Program;
+   reviewHighlights: vec text;
+ };
+type CertificationType = 
+ variant {
+   Both;
+   EASA;
+   FAA;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addSchool: (input: CreateSchoolInput) -> (SchoolId);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteSchool: (id: SchoolId) -> ();
+  getCallerUserRole: () -> (UserRole) query;
+  getSchool: (id: SchoolId) -> (opt School) query;
+  isCallerAdmin: () -> (bool) query;
+  listSchools: (filter: SearchFilter, page: nat, pageSize: nat) ->
+   (PaginatedResult) query;
+  seedSchools: () -> ();
+  updateSchool: (id: SchoolId, input: UpdateSchoolInput) -> ();
+}
